@@ -1,0 +1,29 @@
+icd10_code,description,category
+A01.0,Typhoid fever,Infectious
+A09,Diarrhoea and gastroenteritis of presumed infectious origin,Infectious
+A15.0,Tuberculosis of lung,Infectious
+B20,HIV disease,Infectious
+B50.9,"Plasmodium falciparum malaria, unspecified",Infectious
+B54,"Malaria, unspecified",Infectious
+D64.9,"Anaemia, unspecified",Blood
+E11.9,Type 2 diabetes mellitus without complications,Endocrine
+E43,Unspecified severe protein-energy malnutrition,Nutritional
+E44.0,Moderate protein-energy malnutrition,Nutritional
+I10,Essential (primary) hypertension,Cardiovascular
+I50.9,"Heart failure, unspecified",Cardiovascular
+I64,"Stroke, not specified as haemorrhage or infarction",Cardiovascular
+J06.9,"Acute upper respiratory infection, unspecified",Respiratory
+J18.9,"Pneumonia, unspecified organism",Respiratory
+K29.7,"Gastritis, unspecified",Digestive
+K35.8,"Acute appendicitis, other and unspecified",Surgical
+K40.9,Inguinal hernia without obstruction or gangrene,Surgical
+L03.9,"Cellulitis, unspecified",Skin
+N39.0,"Urinary tract infection, site not specified",Genitourinary
+O14.1,Severe pre-eclampsia,Maternal
+O72.1,Other immediate postpartum haemorrhage,Maternal
+O80,Single spontaneous delivery,Maternal
+O82,Single delivery by caesarean section,Maternal
+S72.0,Fracture of neck of femur,Injury
+T14.9,"Injury, unspecified",Injury
+Z00.1,Routine child health examination,Preventive
+Z34.9,"Supervision of normal pregnancy, unspecified",Maternal

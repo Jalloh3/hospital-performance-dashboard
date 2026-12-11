@@ -1,0 +1,38 @@
+{
+  "name": "Jalloh Health Navy",
+  "dataColors": ["#0B2A5B", "#E6A817", "#2E6FBA", "#7FA7D9", "#B7860B", "#3E8E7E", "#C0504D", "#8A94A6"],
+  "background": "#FFFFFF",
+  "foreground": "#0B2A5B",
+  "tableAccent": "#0B2A5B",
+  "good": "#2E8B57",
+  "neutral": "#E6A817",
+  "bad": "#C0392B",
+  "maximum": "#0B2A5B",
+  "center": "#7FA7D9",
+  "minimum": "#EAF1FB",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#0B2A5B" },
+    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#0B2A5B" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#4A5568" },
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#0B2A5B" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E3E8F0" } }, "radius": 10 }],
+        "dropShadow": [{ "show": false }],
+        "title": [{ "show": true, "fontColor": { "solid": { "color": "#0B2A5B" } }, "fontSize": 12 }]
+      }
+    },
+    "page": {
+      "*": { "background": [{ "color": { "solid": { "color": "#F4F6FA" } }, "transparency": 0 }] }
+    },
+    "card": {
+      "*": {
+        "labels": [{ "color": { "solid": { "color": "#0B2A5B" } }, "fontSize": 26 }],
+        "categoryLabels": [{ "color": { "solid": { "color": "#4A5568" } }, "fontSize": 10 }]
+      }
+    }
+  }
+}

@@ -1,0 +1,87 @@
+// =====================================================================
+// Hospital Performance Dashboard: DAX measures
+// Create a table called "_Measures" (Enter data > one empty column) and add
+// each measure below with Modeling > New measure. Format as noted.
+// Relationships required: see powerbi/BUILD_GUIDE.md, step 2.
+// =====================================================================
+
+// ---------- Volume ----------
+Total Admissions = COUNTROWS ( fact_admissions )                                   // whole number, thousands separator
+
+Total Discharges = SUM ( fact_admissions[is_discharged] )
+
+Outpatient Visits = COUNTROWS ( fact_outpatient )
+
+Patients Seen =
+DISTINCTCOUNT (
+    UNION (
+        SELECTCOLUMNS ( fact_admissions, "pid", fact_admissions[patient_id] ),
+        SELECTCOLUMNS ( fact_outpatient, "pid", fact_outpatient[patient_id] )
+    )
+)
+
+// ---------- Outcomes ----------
+Deaths = SUM ( fact_admissions[is_death] )
+
+Mortality Rate % =                                                                // percentage, 1 decimal
+DIVIDE ( [Deaths], [Total Discharges] )
+
+Average Length of Stay (days) =                                                   // decimal, 1 decimal
+AVERAGEX ( FILTER ( fact_admissions, fact_admissions[is_discharged] = 1 ), fact_admissions[los_days] )
+
+Readmissions (30 days) = SUM ( fact_admissions[readmitted_30d] )
+
+Readmission Rate % = DIVIDE ( [Readmissions (30 days)], [Total Discharges] )       // percentage, 1 decimal
+
+Left Against Advice % =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( fact_admissions ), fact_admissions[discharge_outcome] = "Left against advice" ),
+    [Total Discharges]
+)
+
+// ---------- Capacity ----------
+// Average patients on the ward at midnight, divided by beds. Works for any date range or ward selection.
+Bed Occupancy % =                                                                 // percentage, 1 decimal
+DIVIDE (
+    SUM ( fact_ward_census[patients_at_midnight] ),
+    SUMX (
+        SUMMARIZE ( fact_ward_census, fact_ward_census[date], dim_ward[ward_id], dim_ward[bed_count] ),
+        dim_ward[bed_count]
+    )
+)
+
+Beds = SUM ( dim_ward[bed_count] )
+
+// ---------- Trends ----------
+Admissions Previous Month =
+CALCULATE ( [Total Admissions], DATEADD ( dim_date[date], -1, MONTH ) )
+
+Admissions MoM % = DIVIDE ( [Total Admissions] - [Admissions Previous Month], [Admissions Previous Month] )
+
+Admissions Same Period Last Year =
+CALCULATE ( [Total Admissions], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+
+Admissions YoY % =
+DIVIDE ( [Total Admissions] - [Admissions Same Period Last Year], [Admissions Same Period Last Year] )
+
+// ---------- Clinical focus ----------
+Malaria Admissions =
+CALCULATE ( [Total Admissions], dim_diagnosis[icd10_code] IN { "B50.9", "B54" } )
+
+Malaria Share % = DIVIDE ( [Malaria Admissions], [Total Admissions] )
+
+Under-5 SAM Admissions =
+CALCULATE ( [Total Admissions], dim_diagnosis[icd10_code] = "E43", fact_admissions[age_group] = "0-4" )
+
+Deliveries =
+CALCULATE ( [Total Admissions], dim_diagnosis[icd10_code] IN { "O80", "O82" } )
+
+Caesarean Rate % =
+DIVIDE ( CALCULATE ( [Total Admissions], dim_diagnosis[icd10_code] = "O82" ), [Deliveries] )
+
+// ---------- Card subtitles ----------
+Mortality Label =
+"of " & FORMAT ( [Total Discharges], "#,0" ) & " discharges"
+
+Selected Period =
+FORMAT ( MIN ( dim_date[date] ), "d mmm yyyy" ) & " – " & FORMAT ( MAX ( dim_date[date] ), "d mmm yyyy" )

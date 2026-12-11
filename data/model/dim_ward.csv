@@ -1,0 +1,8 @@
+ward_id,ward,department,department_type,bed_count
+1,Male Medical Ward,Internal Medicine,Inpatient,20
+2,Female Medical Ward,Internal Medicine,Inpatient,20
+3,Paediatric Ward,Paediatrics,Inpatient,24
+4,Nutrition Ward,Paediatrics,Inpatient,10
+5,Maternity Ward,Obstetrics & Gynaecology,Inpatient,20
+6,Surgical Ward,Surgery,Inpatient,14
+7,Emergency Observation,Emergency,Emergency,6
