@@ -63,8 +63,8 @@ FROM days
 CROSS JOIN wards w
 LEFT JOIN admissions a
        ON a.ward_id = w.ward_id
-      AND a.admitted_at < days.d + INTERVAL 1 DAY
-      AND COALESCE(a.discharged_at, '2026-01-02') > days.d + INTERVAL 1 DAY
+      AND a.admitted_at < TIMESTAMP(days.d + INTERVAL 1 DAY)
+      AND COALESCE(a.discharged_at, TIMESTAMP('2026-01-02 00:00:00')) > TIMESTAMP(days.d + INTERVAL 1 DAY)
 GROUP BY days.d, w.ward_id;
 
 CREATE OR REPLACE VIEW pbi_dim_ward AS
